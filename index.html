@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Builders — Crafting Extraordinary Living Spaces</title>
+  <meta name="description" content="Lumière Builders — Award-winning luxury residential & commercial construction. Experience immersive 3D virtual tours of our signature flat interiors and landmark projects." />
+  <meta property="og:title" content="Lumière Builders — Extraordinary Living Spaces" />
+  <meta property="og:description" content="Award-winning luxury builders. Take an immersive virtual tour of our signature interiors." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#C8963E" />
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/walkthrough.css" />
+  <link rel="stylesheet" href="css/portfolio.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+
+  <style>
+    /* ── Testimonials inline ──────────────────────────────────────── */
+    .testimonials {
+      padding: var(--space-3xl) 0;
+      background: var(--navy);
+      overflow: hidden;
+      position: relative;
+    }
+    .testimonials::before {
+      content: '"';
+      position: absolute;
+      top: 0; left: 5%;
+      font-family: var(--font-display);
+      font-size: 30rem;
+      color: rgba(200,150,62,0.03);
+      line-height: 0.8;
+      pointer-events: none;
+    }
+    .testimonial-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      margin-top: var(--space-xl);
+    }
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(0.77,0,0.175,1);
+    }
+    .testimonial-card {
+      flex: 0 0 100%;
+      padding: var(--space-xl) var(--space-2xl);
+    }
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 1.25rem;
+      color: var(--gold);
+    }
+    .testimonial-quote {
+      font-family: var(--font-elegant);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-style: italic;
+      color: var(--ivory);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+      max-width: 800px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .testimonial-avatar {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: var(--grad-gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .testimonial-name {
+      font-weight: 600;
+      color: var(--ivory);
+      font-size: 0.95rem;
+    }
+    .testimonial-title {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .testimonial-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .testimonial-prev,
+    .testimonial-next {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,150,62,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--gold);
+      cursor: pointer;
+      background: transparent;
+      transition: all 0.3s;
+    }
+    .testimonial-prev:hover, .testimonial-next:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .testimonial-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .testimonial-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(200,150,62,0.25);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+    }
+    .testimonial-dot.active {
+      background: var(--gold);
+      width: 24px;
+      border-radius: 3px;
+    }
+
+    /* ── Process Section ─────────────────────────────────────────── */
+    .process {
+      padding: var(--space-3xl) 0;
+      background: var(--navy-mid);
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: var(--space-xl);
+      background: rgba(200,150,62,0.06);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .process-step {
+      background: var(--navy-mid);
+      padding: var(--space-xl) var(--space-lg);
+      position: relative;
+      transition: background 0.4s;
+    }
+    .process-step:hover { background: var(--navy-light); }
+    .process-step::after {
+      content: attr(data-step);
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(200,150,62,0.07);
+      line-height: 1;
+    }
+    .process-icon {
+      font-size: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .process-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ivory);
+      margin-bottom: 0.5rem;
+    }
+    .process-desc {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.65;
+    }
+    .process-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    /* ── CTA Banner ──────────────────────────────────────────────── */
+    .cta-banner {
+      padding: var(--space-3xl) 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(200,150,62,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 50%, rgba(200,150,62,0.05) 0%, transparent 50%);
+    }
+    .cta-banner-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .cta-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .cta-tagline span {
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cta-sub {
+      font-size: 1rem;
+      color: var(--slate-light);
+      margin-bottom: var(--space-lg);
+    }
+    .cta-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── Accolades ───────────────────────────────────────────────── */
+    .accolades {
+      background: var(--navy-mid);
+      padding: var(--space-xl) 0;
+      border-top: 1px solid rgba(200,150,62,0.08);
+    }
+    .accolades-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .accolade {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+      min-width: 200px;
+    }
+    .accolade-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .accolade-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .accolade-org {
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .accolades-grid { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .process-grid { grid-template-columns: 1fr; }
+      .testimonial-card { padding: var(--space-lg) var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Loading Screen ───────────────────────────────────────────── -->
+<div class="loader" id="loader">
+  <div class="loader-logo">Lumière<span>.</span></div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar" id="loader-bar"></div>
+  </div>
+  <div class="loader-percent" id="loader-pct">0%</div>
+</div>
+
+<!-- ── Tour Progress Bar ────────────────────────────────────────── -->
+<div class="tour-progress" id="tour-progress"></div>
+
+<!-- ── Door Transition ──────────────────────────────────────────── -->
+<div class="door-transition" id="door-transition">
+  <div class="door-left"></div>
+  <div class="door-ornament">
+    <div class="door-ornament-ring">🏛</div>
+    <div class="door-ornament-text">entering</div>
+  </div>
+  <div class="door-right"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- NAVIGATION                                                      -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="navbar-inner">
+      <!-- Logo -->
+      <a href="#" class="navbar-logo" aria-label="Lumière Builders Home">
+        <div class="logo-mark">L</div>
+        <div class="logo-text">Lumière<span>.</span></div>
+      </a>
+
+      <!-- Links -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#hero"      class="nav-link active" id="nav-home">Home</a></li>
+        <li><a href="#tour"      class="nav-link"        id="nav-tour">Virtual Tour</a></li>
+        <li><a href="#portfolio" class="nav-link"        id="nav-portfolio">Projects</a></li>
+        <li><a href="#about"     class="nav-link"        id="nav-about">About</a></li>
+        <li><a href="#contact"   class="nav-link nav-cta btn btn-gold" id="nav-contact">Get in Touch</a></li>
+      </ul>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- HERO SECTION                                                    -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <!-- Particle canvas -->
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background -->
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="hero-content container">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Award-Winning Luxury Builders — Since 1998
+    </div>
+
+    <h1 class="hero-title" id="hero-title">
+      Crafting Spaces<br />
+      of <span class="gold-word">Extraordinary</span><br />
+      <span class="italic-word">Elegance</span>
+    </h1>
+
+    <p class="hero-desc">
+      From the first blueprint to the final finishing touch — we build
+      landmark residences and premium commercial spaces that define
+      the skylines of tomorrow.
+    </p>
+
+    <div class="hero-actions">
+      <button class="enter-btn" id="enter-building" aria-label="Take virtual tour">
+        <div class="enter-btn-icon">🏛</div>
+        Enter the Building
+      </button>
+      <a href="#portfolio" class="btn btn-glass" id="view-projects-btn">
+        View Projects ↗
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num"><span data-count="250" data-suffix="+">250+</span></div>
+        <div class="stat-label">Homes Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span data-count="25" data-suffix="">25</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span data-count="48" data-suffix="">48</span></div>
+        <div class="stat-label">Awards Won</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span data-count="99" data-suffix="%">99%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Award Badges -->
+  <div class="award-badges" aria-hidden="true">
+    <div class="badge glass-gold">
+      <div class="badge-icon">🏆</div>
+      <div class="badge-text">
+        <strong>Best Builder 2024</strong>
+        <span>National Real Estate Awards</span>
+      </div>
+    </div>
+    <div class="badge glass-gold">
+      <div class="badge-icon">⭐</div>
+      <div class="badge-text">
+        <strong>5-Star Rated</strong>
+        <span>JD Power Homebuilder Study</span>
+      </div>
+    </div>
+    <div class="badge glass-gold">
+      <div class="badge-icon">🌿</div>
+      <div class="badge-text">
+        <strong>LEED Platinum</strong>
+        <span>Sustainable Construction</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Hint -->
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- Featured Strip -->
+<div class="featured-strip" aria-hidden="true">
+  <div class="featured-track" id="featured-track">
+    <div class="featured-item"><span class="featured-dot"></span> Luxury Residences</div>
+    <div class="featured-item"><span class="featured-dot"></span> Smart Home Integration</div>
+    <div class="featured-item"><span class="featured-dot"></span> Sustainable Design</div>
+    <div class="featured-item"><span class="featured-dot"></span> Premium Interiors</div>
+    <div class="featured-item"><span class="featured-dot"></span> Commercial Spaces</div>
+    <div class="featured-item"><span class="featured-dot"></span> Award-Winning Architecture</div>
+    <div class="featured-item"><span class="featured-dot"></span> Penthouse Developments</div>
+    <div class="featured-item"><span class="featured-dot"></span> Zero-Carbon Construction</div>
+  </div>
+</div>
+
+<!-- Services Preview -->
+<section class="services-preview" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services-header">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title" id="services-title">
+        Comprehensive Building<br />Solutions
+      </h2>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <div class="service-icon">🏢</div>
+        <h3 class="service-title">Luxury Residential</h3>
+        <p class="service-desc">Bespoke apartments, penthouses, and villas tailored to your vision. Every element curated for timeless elegance.</p>
+        <a href="#portfolio" class="service-link" id="service-residential-link">Explore →</a>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-number">02</div>
+        <div class="service-icon">🏙</div>
+        <h3 class="service-title">Commercial Spaces</h3>
+        <p class="service-desc">Premium office towers, retail destinations, and mixed-use developments that redefine urban living.</p>
+        <a href="#portfolio" class="service-link" id="service-commercial-link">Explore →</a>
+      </div>
+      <div class="service-card reveal delay-4">
+        <div class="service-number">03</div>
+        <div class="service-icon">🛋</div>
+        <h3 class="service-title">Interior Design</h3>
+        <p class="service-desc">Full-service interior design from concept to completion — furniture, fixtures, and bespoke millwork included.</p>
+        <a href="#portfolio" class="service-link" id="service-interior-link">Explore →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- VIRTUAL TOUR — 3D ROOM WALKTHROUGH                             -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="walkthrough" id="tour">
+
+  <!-- Tour intro -->
+  <div class="walkthrough-intro container">
+    <div class="section-tag">Immersive Experience</div>
+    <h2 class="section-title">
+      Step Inside<br />
+      <span style="color: var(--gold-light); font-style: italic; font-family: var(--font-elegant)">The Lumière Signature Flat</span>
+    </h2>
+    <p class="section-subtitle" style="margin: 0 auto;">
+      Take a virtual walkthrough of our flagship 3BHK luxury apartment.
+      Scroll to explore each exquisitely designed room.
+    </p>
+  </div>
+
+  <!-- Room navigation pills -->
+  <div class="room-nav" role="navigation" aria-label="Room navigation">
+    <div class="room-nav-inner">
+      <button class="room-nav-btn active" data-room-idx="0" id="nav-lobby">🚪 Lobby</button>
+      <button class="room-nav-btn" data-room-idx="1" id="nav-living">🛋 Living Room</button>
+      <button class="room-nav-btn" data-room-idx="2" id="nav-kitchen">🍽 Kitchen</button>
+      <button class="room-nav-btn" data-room-idx="3" id="nav-bedroom">🛏 Bedroom</button>
+      <button class="room-nav-btn" data-room-idx="4" id="nav-bathroom">🛁 Bathroom</button>
+      <button class="room-nav-btn" data-room-idx="5" id="nav-rooftop">🌇 Rooftop</button>
+    </div>
+  </div>
+
+  <!-- Side indicators -->
+  <div class="room-indicators" aria-hidden="true">
+    <div class="room-indicator active" data-room="Lobby"      data-idx="0"></div>
+    <div class="room-indicator"        data-room="Living"     data-idx="1"></div>
+    <div class="room-indicator"        data-room="Kitchen"    data-idx="2"></div>
+    <div class="room-indicator"        data-room="Bedroom"    data-idx="3"></div>
+    <div class="room-indicator"        data-room="Bathroom"   data-idx="4"></div>
+    <div class="room-indicator"        data-room="Rooftop"    data-idx="5"></div>
+  </div>
+
+  <!-- ── Room 1: Lobby ──────────────────────────────────────────── -->
+  <div class="room-scene lobby" data-room="lobby" data-state="entering" id="room-lobby">
+    <div class="room-bg" aria-hidden="true"></div>
+    <div class="room-overlay" aria-hidden="true"></div>
+
+    <div class="vr-badge glass-gold" aria-label="Live virtual tour indicator">
+      <div class="vr-dot"></div>
+      Live Tour
+    </div>
+
+    <div class="room-content container">
+      <div class="room-label">
+        <div class="step-num">01</div>
+        Ground Floor Entrance
+      </div>
+      <h2 class="room-name">The Grand <span class="italic">Lobby</span></h2>
+      <p class="room-desc">
+        A soaring double-height entrance lobby clad in Italian marble,
+        with 24-hour concierge, art installations, and private elevator
+        access to each floor.
+      </p>
+      <div class="room-features">
+        <div class="room-feature">
+          <div class="room-feature-icon">📐</div>
+          Double-Height Ceiling
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🏛</div>
+          Italian Marble Floors
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🛎</div>
+          24hr Concierge
+        </div>
+      </div>
+      <div class="room-actions">
+        <button class="btn btn-gold" onclick="document.getElementById('room-living').scrollIntoView({behavior:'smooth'})" id="lobby-next-btn">
+          Next Room →
+        </button>
+        <a href="#contact" class="btn btn-glass" id="lobby-enquire-btn">Enquire Now</a>
+      </div>
+    </div>
+
+    <div class="room-specs-panel">
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Ceiling Height</div>
+        <div class="spec-card-value">6.2 m</div>
+      </div>
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Lobby Area</div>
+        <div class="spec-card-value">420 sq.ft</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Room 2: Living Room ────────────────────────────────────── -->
+  <div class="room-scene living" data-room="living" data-state="entering" id="room-living">
+    <div class="room-bg" aria-hidden="true"></div>
+    <div class="room-overlay" aria-hidden="true"></div>
+
+    <div class="room-content container">
+      <div class="room-label">
+        <div class="step-num">02</div>
+        Main Living Area
+      </div>
+      <h2 class="room-name">Living <span class="italic">Room</span></h2>
+      <p class="room-desc">
+        An open-plan living and dining space bathed in natural light
+        through floor-to-ceiling windows. Bespoke furniture, integrated
+        smart home controls, and panoramic city views.
+      </p>
+      <div class="room-features">
+        <div class="room-feature">
+          <div class="room-feature-icon">🪟</div>
+          Floor-to-Ceiling Windows
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🏙</div>
+          City Panorama View
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">📱</div>
+          Smart Home System
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🛋</div>
+          Designer Furniture
+        </div>
+      </div>
+      <div class="room-actions">
+        <button class="btn btn-gold" onclick="document.getElementById('room-kitchen').scrollIntoView({behavior:'smooth'})" id="living-next-btn">
+          Next Room →
+        </button>
+      </div>
+    </div>
+
+    <div class="room-specs-panel">
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Room Size</div>
+        <div class="spec-card-value">680 sq.ft</div>
+      </div>
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Orientation</div>
+        <div class="spec-card-value">North-East</div>
+      </div>
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Natural Light</div>
+        <div class="spec-card-value">All Day</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Room 3: Kitchen ────────────────────────────────────────── -->
+  <div class="room-scene kitchen" data-room="kitchen" data-state="entering" id="room-kitchen">
+    <div class="room-bg" aria-hidden="true"></div>
+    <div class="room-overlay" aria-hidden="true"></div>
+
+    <div class="room-content container">
+      <div class="room-label">
+        <div class="step-num">03</div>
+        Culinary Space
+      </div>
+      <h2 class="room-name">The <span class="italic">Kitchen</span></h2>
+      <p class="room-desc">
+        A chef's dream — Italian marble countertops, integrated
+        premium appliances, and a generous island perfect for
+        entertaining. Every detail obsessively crafted.
+      </p>
+      <div class="room-features">
+        <div class="room-feature">
+          <div class="room-feature-icon">🍳</div>
+          Premium Appliances
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🪨</div>
+          Marble Countertops
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">💡</div>
+          Under-Cabinet Lighting
+        </div>
+      </div>
+      <div class="room-actions">
+        <button class="btn btn-gold" onclick="document.getElementById('room-bedroom').scrollIntoView({behavior:'smooth'})" id="kitchen-next-btn">
+          Next Room →
+        </button>
+      </div>
+    </div>
+
+    <div class="room-specs-panel">
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Kitchen Size</div>
+        <div class="spec-card-value">280 sq.ft</div>
+      </div>
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Countertop</div>
+        <div class="spec-card-value">Calacatta</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Room 4: Master Bedroom ─────────────────────────────────── -->
+  <div class="room-scene bedroom" data-room="bedroom" data-state="entering" id="room-bedroom">
+    <div class="room-bg" aria-hidden="true"></div>
+    <div class="room-overlay" aria-hidden="true"></div>
+
+    <div class="room-content container">
+      <div class="room-label">
+        <div class="step-num">04</div>
+        Master Suite
+      </div>
+      <h2 class="room-name">Master <span class="italic">Bedroom</span></h2>
+      <p class="room-desc">
+        A sanctuary of calm. The master suite features a king-size
+        upholstered bed, bespoke wardrobes with soft-close mechanisms,
+        private balcony access, and a dedicated reading nook.
+      </p>
+      <div class="room-features">
+        <div class="room-feature">
+          <div class="room-feature-icon">🛏</div>
+          King Bed Alcove
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🚪</div>
+          Walk-in Wardrobe
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🌅</div>
+          Private Balcony
+        </div>
+      </div>
+      <div class="room-actions">
+        <button class="btn btn-gold" onclick="document.getElementById('room-bathroom').scrollIntoView({behavior:'smooth'})" id="bedroom-next-btn">
+          Next Room →
+        </button>
+      </div>
+    </div>
+
+    <div class="room-specs-panel">
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Bedroom Size</div>
+        <div class="spec-card-value">460 sq.ft</div>
+      </div>
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Ceiling Height</div>
+        <div class="spec-card-value">3.4 m</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Room 5: Bathroom ───────────────────────────────────────── -->
+  <div class="room-scene bathroom" data-room="bathroom" data-state="entering" id="room-bathroom">
+    <div class="room-bg" aria-hidden="true"></div>
+    <div class="room-overlay" aria-hidden="true"></div>
+
+    <div class="room-content container">
+      <div class="room-label">
+        <div class="step-num">05</div>
+        En-Suite Spa
+      </div>
+      <h2 class="room-name">Luxury <span class="italic">Bathroom</span></h2>
+      <p class="room-desc">
+        A spa-like sanctuary featuring a freestanding marble soaking
+        tub, dual rain showers, heated floors, backlit vanity mirrors,
+        and gold-plated Grohe fixtures throughout.
+      </p>
+      <div class="room-features">
+        <div class="room-feature">
+          <div class="room-feature-icon">🛁</div>
+          Freestanding Tub
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🚿</div>
+          Rain Shower
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🌡</div>
+          Heated Floors
+        </div>
+      </div>
+      <div class="room-actions">
+        <button class="btn btn-gold" onclick="document.getElementById('room-rooftop').scrollIntoView({behavior:'smooth'})" id="bathroom-next-btn">
+          Final Stop →
+        </button>
+      </div>
+    </div>
+
+    <div class="room-specs-panel">
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Bathroom Size</div>
+        <div class="spec-card-value">180 sq.ft</div>
+      </div>
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Fixtures</div>
+        <div class="spec-card-value">Grohe Gold</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Room 6: Rooftop ────────────────────────────────────────── -->
+  <div class="room-scene rooftop" data-room="rooftop" data-state="entering" id="room-rooftop">
+    <div class="room-bg" aria-hidden="true"></div>
+    <div class="room-overlay" aria-hidden="true"></div>
+
+    <div class="room-content container">
+      <div class="room-label">
+        <div class="step-num">06</div>
+        Exclusive Amenity
+      </div>
+      <h2 class="room-name">Rooftop <span class="italic">Terrace</span></h2>
+      <p class="room-desc">
+        Above the city — an exclusive resident rooftop with infinity
+        pool, outdoor lounging, a sky bar, and 360° views of the
+        skyline. The ultimate luxury amenity.
+      </p>
+      <div class="room-features">
+        <div class="room-feature">
+          <div class="room-feature-icon">🏊</div>
+          Infinity Pool
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🍸</div>
+          Sky Bar & Lounge
+        </div>
+        <div class="room-feature">
+          <div class="room-feature-icon">🔭</div>
+          360° City Views
+        </div>
+      </div>
+      <div class="room-actions">
+        <a href="#portfolio" class="btn btn-gold" id="rooftop-projects-btn">View Our Projects</a>
+        <a href="#contact"   class="btn btn-glass" id="rooftop-contact-btn">Book a Visit</a>
+      </div>
+    </div>
+
+    <div class="room-specs-panel">
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Terrace Area</div>
+        <div class="spec-card-value">1,200 sq.ft</div>
+      </div>
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Pool Length</div>
+        <div class="spec-card-value">25 metres</div>
+      </div>
+      <div class="spec-card glass-gold">
+        <div class="spec-card-label">Floor Level</div>
+        <div class="spec-card-value">42nd Floor</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /walkthrough -->
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- STATS BAR                                                       -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="stats-bar" id="stats">
+  <div class="container">
+    <div class="stats-bar-grid">
+      <div class="stat-block reveal">
+        <div class="stat-number"><span data-count="250" data-suffix="+">250+</span></div>
+        <div class="stat-label-main">Projects Completed</div>
+        <div class="stat-label-sub">Across 12 cities nationwide</div>
+      </div>
+      <div class="stat-block reveal delay-2">
+        <div class="stat-number"><span data-count="48" data-suffix="">48</span></div>
+        <div class="stat-label-main">Industry Awards</div>
+        <div class="stat-label-sub">Including RICS & RIBA</div>
+      </div>
+      <div class="stat-block reveal delay-3">
+        <div class="stat-number"><span data-count="2" data-suffix="M+">2M+</span></div>
+        <div class="stat-label-main">Square Feet Built</div>
+        <div class="stat-label-sub">Luxury residential spaces</div>
+      </div>
+      <div class="stat-block reveal delay-4">
+        <div class="stat-number"><span data-count="99" data-suffix="%">99%</span></div>
+        <div class="stat-label-main">Client Satisfaction</div>
+        <div class="stat-label-sub">Verified by independent audit</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PORTFOLIO                                                       -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+  <div class="container">
+    <div class="portfolio-header">
+      <div>
+        <div class="section-tag">Our Work</div>
+        <h2 class="section-title" id="portfolio-title">
+          Signature<br />Projects
+        </h2>
+      </div>
+      <p class="section-subtitle">
+        A curated selection of our most celebrated developments — each
+        a testament to our uncompromising standards of craft and design.
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" role="tablist" aria-label="Project categories">
+      <button class="filter-tab active" data-filter="all"         role="tab" id="filter-all">All</button>
+      <button class="filter-tab"        data-filter="residential" role="tab" id="filter-res">Residential</button>
+      <button class="filter-tab"        data-filter="commercial"  role="tab" id="filter-com">Commercial</button>
+      <button class="filter-tab"        data-filter="interior"    role="tab" id="filter-int">Interiors</button>
+      <button class="filter-tab"        data-filter="luxury"      role="tab" id="filter-lux">Luxury Villas</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="portfolio-grid" role="list">
+      <!-- Large card -->
+      <div class="proj-card large reveal" data-cat="residential" role="listitem">
+        <div class="project-card">
+          <div class="project-card-img proj-bg-1"></div>
+          <div class="project-card-gradient"></div>
+          <div class="project-card-info">
+            <div class="project-tag">Residential · Flagship</div>
+            <h3 class="project-name">The Meridian Tower</h3>
+            <div class="project-location">📍 London, Canary Wharf</div>
+          </div>
+          <div class="project-details">
+            <div class="project-tag">48 Storeys · 2024</div>
+            <h3 class="project-name">The Meridian Tower</h3>
+            <div class="project-specs">
+              <div class="project-spec">
+                <div class="project-spec-val">312</div>
+                <div class="project-spec-label">Units</div>
+              </div>
+              <div class="project-spec">
+                <div class="project-spec-val">£480M</div>
+                <div class="project-spec-label">GDV</div>
+              </div>
+              <div class="project-spec">
+                <div class="project-spec-val">4.9★</div>
+                <div class="project-spec-label">Rated</div>
+              </div>
+            </div>
+            <a href="#contact" class="project-view-btn" id="meridian-view-btn">View Project →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regular cards -->
+      <div class="proj-card reveal delay-2" data-cat="interior" role="listitem">
+        <div class="project-card">
+          <div class="project-card-img proj-bg-2"></div>
+          <div class="project-card-gradient"></div>
+          <div class="project-card-info">
+            <div class="project-tag">Interior Design</div>
+            <h3 class="project-name">The Chelsea Penthouse</h3>
+            <div class="project-location">📍 Chelsea, London</div>
+          </div>
+          <div class="project-details">
+            <div class="project-tag">Penthouse · 2023</div>
+            <h3 class="project-name">Chelsea Penthouse</h3>
+            <div class="project-specs">
+              <div class="project-spec">
+                <div class="project-spec-val">8,200</div>
+                <div class="project-spec-label">sq.ft</div>
+              </div>
+              <div class="project-spec">
+                <div class="project-spec-val">5.0★</div>
+                <div class="project-spec-label">Rated</div>
+              </div>
+            </div>
+            <a href="#contact" class="project-view-btn" id="chelsea-view-btn">View Project →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal delay-3" data-cat="commercial" role="listitem">
+        <div class="project-card">
+          <div class="project-card-img proj-bg-3"></div>
+          <div class="project-card-gradient"></div>
+          <div class="project-card-info">
+            <div class="project-tag">Commercial</div>
+            <h3 class="project-name">One Bishopsgate</h3>
+            <div class="project-location">📍 City of London</div>
+          </div>
+          <div class="project-details">
+            <div class="project-tag">Office Tower · 2023</div>
+            <h3 class="project-name">One Bishopsgate</h3>
+            <div class="project-specs">
+              <div class="project-spec">
+                <div class="project-spec-val">62</div>
+                <div class="project-spec-label">Floors</div>
+              </div>
+              <div class="project-spec">
+                <div class="project-spec-val">LEED★</div>
+                <div class="project-spec-label">Platinum</div>
+              </div>
+            </div>
+            <a href="#contact" class="project-view-btn" id="bishopsgate-view-btn">View Project →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal delay-2" data-cat="luxury" role="listitem">
+        <div class="project-card">
+          <div class="project-card-img proj-bg-4"></div>
+          <div class="project-card-gradient"></div>
+          <div class="project-card-info">
+            <div class="project-tag">Luxury Villa</div>
+            <h3 class="project-name">Villa Serene</h3>
+            <div class="project-location">📍 Kensington</div>
+          </div>
+          <div class="project-details">
+            <div class="project-tag">Private Villa · 2024</div>
+            <h3 class="project-name">Villa Serene</h3>
+            <div class="project-specs">
+              <div class="project-spec">
+                <div class="project-spec-val">12,000</div>
+                <div class="project-spec-label">sq.ft</div>
+              </div>
+              <div class="project-spec">
+                <div class="project-spec-val">7 bed</div>
+                <div class="project-spec-label">rooms</div>
+              </div>
+            </div>
+            <a href="#contact" class="project-view-btn" id="villa-view-btn">View Project →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal delay-3" data-cat="residential" role="listitem">
+        <div class="project-card">
+          <div class="project-card-img proj-bg-5"></div>
+          <div class="project-card-gradient"></div>
+          <div class="project-card-info">
+            <div class="project-tag">Residential</div>
+            <h3 class="project-name">Sky Gardens</h3>
+            <div class="project-location">📍 Nine Elms, London</div>
+          </div>
+          <div class="project-details">
+            <div class="project-tag">Sky Residences · 2022</div>
+            <h3 class="project-name">Sky Gardens</h3>
+            <div class="project-specs">
+              <div class="project-spec">
+                <div class="project-spec-val">196</div>
+                <div class="project-spec-label">Units</div>
+              </div>
+              <div class="project-spec">
+                <div class="project-spec-val">4.8★</div>
+                <div class="project-spec-label">Rated</div>
+              </div>
+            </div>
+            <a href="#contact" class="project-view-btn" id="skygardens-view-btn">View Project →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal delay-4" data-cat="interior" role="listitem">
+        <div class="project-card">
+          <div class="project-card-img proj-bg-6"></div>
+          <div class="project-card-gradient"></div>
+          <div class="project-card-info">
+            <div class="project-tag">Interior</div>
+            <h3 class="project-name">The Mayfair Suite</h3>
+            <div class="project-location">📍 Mayfair, London</div>
+          </div>
+          <div class="project-details">
+            <div class="project-tag">Luxury Suite · 2024</div>
+            <h3 class="project-name">The Mayfair Suite</h3>
+            <div class="project-specs">
+              <div class="project-spec">
+                <div class="project-spec-val">3,400</div>
+                <div class="project-spec-label">sq.ft</div>
+              </div>
+              <div class="project-spec">
+                <div class="project-spec-val">5.0★</div>
+                <div class="project-spec-label">Rated</div>
+              </div>
+            </div>
+            <a href="#contact" class="project-view-btn" id="mayfair-view-btn">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-footer">
+      <button class="load-more-btn" id="load-more-btn">
+        <span>Load More Projects</span>
+        <span>↓</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- PROCESS                                                         -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section class="process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-tag" style="justify-content:center; display:flex;">How We Work</div>
+    <h2 class="section-title text-center" id="process-title">Our Process</h2>
+
+    <div class="process-grid">
+      <div class="process-step reveal" data-step="01">
+        <div class="process-num">Step 01</div>
+        <div class="process-icon">💬</div>
+        <h3 class="process-title">Discovery</h3>
+        <p class="process-desc">A deep-dive consultation to understand your vision, lifestyle, and aspirations. We listen before we design.</p>
+      </div>
+      <div class="process-step reveal delay-2" data-step="02">
+        <div class="process-num">Step 02</div>
+        <div class="process-icon">📐</div>
+        <h3 class="process-title">Design & Planning</h3>
+        <p class="process-desc">Our architects craft detailed plans, 3D renders, and material palettes — refined until perfect.</p>
+      </div>
+      <div class="process-step reveal delay-3" data-step="03">
+        <div class="process-num">Step 03</div>
+        <div class="process-icon">🔨</div>
+        <h3 class="process-title">Construction</h3>
+        <p class="process-desc">Master craftsmen bring the vision to life, with rigorous quality control at every stage of the build.</p>
+      </div>
+      <div class="process-step reveal delay-4" data-step="04">
+        <div class="process-num">Step 04</div>
+        <div class="process-icon">🎁</div>
+        <h3 class="process-title">Handover</h3>
+        <p class="process-desc">Your keys, your home. We provide full documentation, warranties, and aftercare support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- ABOUT                                                           -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <!-- Story Split -->
+    <div class="story-split">
+      <div class="story-visual reveal-left">
+        <div class="story-img-main"></div>
+        <div class="story-img-float"></div>
+        <div class="story-badge glass-gold">
+          <div>
+            <div class="story-badge-num">25<span>+</span></div>
+            <div class="story-badge-label">Years of Excellence</div>
+          </div>
+        </div>
+        <div class="story-grid-accent">
+          <svg viewBox="0 0 80 80" fill="none">
+            <defs>
+              <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="4" r="1" fill="#C8963E"/>
+              </pattern>
+            </defs>
+            <rect width="80" height="80" fill="url(#grid)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="story-text reveal-right">
+        <div class="section-tag">Our Story</div>
+        <h2 class="section-title" id="about-title">
+          Built on Trust,<br />Crafted with Passion
+        </h2>
+        <p class="section-subtitle">
+          Founded in 1998 by master builder James Lumière, our firm
+          has grown from a boutique residential studio into one of
+          the most respected luxury construction firms in the country.
+        </p>
+
+        <div class="story-quote glass">
+          <blockquote>
+            "We don't just build buildings — we create environments
+            where life's finest moments unfold."
+          </blockquote>
+          <cite>— James Lumière, Founder & CEO</cite>
+        </div>
+
+        <div class="about-bullets">
+          <div class="about-bullet">Over 250 completed luxury residential and commercial projects across 12 major cities.</div>
+          <div class="about-bullet">Consistent RICS Accreditation and multiple RIBA Award nominations for architectural excellence.</div>
+          <div class="about-bullet">Committed to sustainable, low-carbon construction with LEED Platinum certification.</div>
+          <div class="about-bullet">In-house design studio, structural engineering, and interior design under one roof.</div>
+        </div>
+
+        <a href="#contact" class="btn btn-gold" style="margin-top: var(--space-md);" id="about-contact-btn">
+          Start Your Project →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section" aria-labelledby="timeline-title">
+  <div class="container">
+    <div class="section-tag" style="justify-content:center; display:flex;">Our Journey</div>
+    <h2 class="section-title text-center" id="timeline-title">Milestones</h2>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-meta">
+          <div class="timeline-year">1998</div>
+          <div class="timeline-event">Founded</div>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Lumière Builders Established</h4>
+          <p>James Lumière founds the company with a team of 5, completing our first luxury townhouse in Kensington.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal delay-2">
+        <div class="timeline-content">
+          <h4>First Major Award</h4>
+          <p>Received RICS Residential Development of the Year for The Belgravia Collection — 48 luxury apartments.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <div class="timeline-year">2006</div>
+          <div class="timeline-event">First RICS Award</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal delay-3">
+        <div class="timeline-meta">
+          <div class="timeline-year">2014</div>
+          <div class="timeline-event">100th Project</div>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>100th Project Milestone</h4>
+          <p>Celebrated completion of our 100th project — The Waterfront Tower, a landmark 32-storey residential complex.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal delay-4">
+        <div class="timeline-content">
+          <h4>International Expansion</h4>
+          <p>Opened offices in Dubai and Singapore, bringing the Lumière standard of luxury to global markets.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-event">Global Reach</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal delay-5">
+        <div class="timeline-meta">
+          <div class="timeline-year">2024</div>
+          <div class="timeline-event">Today</div>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>250+ Projects & Growing</h4>
+          <p>With over 250 completed projects, 48 industry awards, and a team of 350 specialists — we're just getting started.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="team-section" aria-labelledby="team-title">
+  <div class="container">
+    <div class="section-tag" style="justify-content:center; display:flex;">The People</div>
+    <h2 class="section-title text-center" id="team-title">Our Leadership</h2>
+
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-card-photo">👨‍💼</div>
+        <div class="team-card-info">
+          <div class="team-name">James Lumière</div>
+          <div class="team-role">Founder & CEO</div>
+          <p class="team-bio">25 years of transforming visions into landmark buildings. RICS Fellow.</p>
+          <div class="team-socials">
+            <a href="#" class="team-social" id="james-linkedin" aria-label="James LinkedIn">in</a>
+            <a href="#" class="team-social" id="james-twitter" aria-label="James Twitter">𝕏</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card reveal delay-2">
+        <div class="team-card-photo">👩‍🎨</div>
+        <div class="team-card-info">
+          <div class="team-name">Sophie Marchetti</div>
+          <div class="team-role">Chief Design Officer</div>
+          <p class="team-bio">Award-winning interior architect. Former Creative Director at B&B Italia.</p>
+          <div class="team-socials">
+            <a href="#" class="team-social" id="sophie-linkedin" aria-label="Sophie LinkedIn">in</a>
+            <a href="#" class="team-social" id="sophie-instagram" aria-label="Sophie Instagram">📸</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card reveal delay-3">
+        <div class="team-card-photo">👨‍🔬</div>
+        <div class="team-card-info">
+          <div class="team-name">Arjun Mehta</div>
+          <div class="team-role">Head of Engineering</div>
+          <p class="team-bio">Structural engineering genius. Led engineering for The Shard's residential annexe.</p>
+          <div class="team-socials">
+            <a href="#" class="team-social" id="arjun-linkedin" aria-label="Arjun LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card reveal delay-4">
+        <div class="team-card-photo">👩‍💼</div>
+        <div class="team-card-info">
+          <div class="team-name">Elena Vasquez</div>
+          <div class="team-role">Client Relations Director</div>
+          <p class="team-bio">Ensuring every client's journey is extraordinary from first meeting to key handover.</p>
+          <div class="team-socials">
+            <a href="#" class="team-social" id="elena-linkedin" aria-label="Elena LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="values-section" aria-labelledby="values-title">
+  <div class="container">
+    <div class="section-tag" style="justify-content:center; display:flex;">What Drives Us</div>
+    <h2 class="section-title text-center" id="values-title">Our Core Values</h2>
+
+    <div class="values-grid">
+      <div class="value-card glass reveal">
+        <span class="value-icon">🏆</span>
+        <h3 class="value-title">Excellence</h3>
+        <p class="value-desc">We hold ourselves to the highest standards in every detail — from the foundation to the finishings.</p>
+      </div>
+      <div class="value-card glass reveal delay-2">
+        <span class="value-icon">🤝</span>
+        <h3 class="value-title">Integrity</h3>
+        <p class="value-desc">Honest pricing, transparent timelines, and unwavering accountability to our clients.</p>
+      </div>
+      <div class="value-card glass reveal delay-3">
+        <span class="value-icon">🌿</span>
+        <h3 class="value-title">Sustainability</h3>
+        <p class="value-desc">Building for the future — LEED Platinum methods, responsible sourcing, net-zero commitments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- TESTIMONIALS                                                    -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="section-tag" style="justify-content:center; display:flex;">Client Stories</div>
+    <h2 class="section-title text-center" id="testimonials-title">
+      What Our Clients Say
+    </h2>
+
+    <div class="testimonial-wrap glass reveal">
+      <div class="testimonial-track" id="testimonial-track">
+        <!-- Card 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote class="testimonial-quote">
+            "Lumière transformed our vision into something beyond anything
+            we imagined. Every room of our penthouse is a work of art. The
+            attention to detail is simply unparalleled — from the hand-laid
+            marble to the bespoke cabinetry."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RK</div>
+            <div>
+              <div class="testimonial-name">Richard & Katherine Pemberton</div>
+              <div class="testimonial-title">The Chelsea Penthouse</div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote class="testimonial-quote">
+            "From concept to completion, Lumière's professionalism was
+            extraordinary. They delivered 6 weeks ahead of schedule without
+            compromising an inch of quality. Our office has become the
+            envy of the city."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MC</div>
+            <div>
+              <div class="testimonial-name">Marcus Chen</div>
+              <div class="testimonial-title">CEO, Apex Capital — One Bishopsgate</div>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote class="testimonial-quote">
+            "We'd built with three different firms before Lumière. The
+            difference is night and day. They understand luxury — not
+            just building it, but living it. Our villa is the most
+            beautiful home we've ever seen."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AV</div>
+            <div>
+              <div class="testimonial-name">Anastasia & Viktor Petrov</div>
+              <div class="testimonial-title">Villa Serene, Kensington</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-controls">
+      <button class="testimonial-prev" id="testimonial-prev" aria-label="Previous testimonial">←</button>
+      <div class="testimonial-dots">
+        <button class="testimonial-dot active" data-idx="0" aria-label="Testimonial 1"></button>
+        <button class="testimonial-dot"        data-idx="1" aria-label="Testimonial 2"></button>
+        <button class="testimonial-dot"        data-idx="2" aria-label="Testimonial 3"></button>
+      </div>
+      <button class="testimonial-next" id="testimonial-next" aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- ACCOLADES                                                       -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div class="accolades" aria-label="Industry recognitions">
+  <div class="container">
+    <div class="accolades-grid">
+      <div class="accolade">
+        <div class="accolade-icon">🏆</div>
+        <div>
+          <div class="accolade-title">Best Luxury Builder</div>
+          <div class="accolade-org">National Property Awards 2024</div>
+        </div>
+      </div>
+      <div class="accolade">
+        <div class="accolade-icon">🌿</div>
+        <div>
+          <div class="accolade-title">LEED Platinum</div>
+          <div class="accolade-org">US Green Building Council</div>
+        </div>
+      </div>
+      <div class="accolade">
+        <div class="accolade-icon">🏛</div>
+        <div>
+          <div class="accolade-title">RIBA Nomination</div>
+          <div class="accolade-org">Royal Institute of British Architects</div>
+        </div>
+      </div>
+      <div class="accolade">
+        <div class="accolade-icon">⭐</div>
+        <div>
+          <div class="accolade-title">RICS Accredited</div>
+          <div class="accolade-org">Royal Institution of Chartered Surveyors</div>
+        </div>
+      </div>
+      <div class="accolade">
+        <div class="accolade-icon">🌍</div>
+        <div>
+          <div class="accolade-title">Global Builder of Year</div>
+          <div class="accolade-org">International Property Magazine</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- CTA BANNER                                                      -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section class="cta-banner" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-banner-inner reveal">
+      <div class="section-tag" style="justify-content:center; display:flex;">Begin Your Journey</div>
+      <h2 class="cta-tagline" id="cta-title">
+        Ready to Build Your<br />
+        <span>Dream Space?</span>
+      </h2>
+      <p class="cta-sub">
+        Let's create something extraordinary together.
+        Schedule a complimentary consultation with our team today.
+      </p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn btn-gold" id="cta-primary-btn">Schedule Consultation</a>
+        <a href="tel:+442071234567" class="btn btn-outline" id="cta-call-btn">Call Us: +44 207 123 4567</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- CONTACT                                                         -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-inner">
+    <div class="section-tag" style="justify-content:center; display:flex; margin-bottom: var(--space-md);">Contact Us</div>
+    <h2 class="section-title text-center" id="contact-title">
+      Let's Build Something<br />
+      <span style="color: var(--gold-light); font-style: italic; font-family: var(--font-elegant)">Extraordinary</span>
+    </h2>
+
+    <div class="contact-split" style="margin-top: var(--space-xl);">
+      <!-- Info -->
+      <div class="contact-info reveal-left">
+        <p class="section-subtitle">
+          Whether you have a clear vision or a blank canvas — our team
+          is here to guide, design, and build your perfect space.
+        </p>
+
+        <div class="contact-items" style="margin-top: var(--space-lg);">
+          <div class="contact-item glass">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Head Office</div>
+              <div class="contact-item-value">1 Lumière House, Mayfair</div>
+              <div class="contact-item-sub">London, W1J 6PL, United Kingdom</div>
+            </div>
+          </div>
+
+          <div class="contact-item glass">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-value">+44 (0) 207 123 4567</div>
+              <div class="contact-item-sub">Mon–Fri: 8am–7pm</div>
+            </div>
+          </div>
+
+          <div class="contact-item glass">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">hello@lumiere-builders.com</div>
+              <div class="contact-item-sub">We respond within 24 hours</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="office-hours glass">
+          <h4>Office Hours</h4>
+          <div class="hours-row">
+            <span class="hours-day">Monday – Friday</span>
+            <span class="hours-time">8:00 AM – 7:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Saturday</span>
+            <span class="hours-time">10:00 AM – 4:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time closed">Closed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrap glass reveal-right">
+        <h3 class="form-title">Start Your Project</h3>
+        <p class="form-subtitle">Fill in the details below and our team will be in touch within 24 hours.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <input type="text" id="form-name" name="name" class="form-input" placeholder=" " required autocomplete="name" />
+              <label for="form-name" class="form-label">Full Name *</label>
+            </div>
+
+            <div class="form-group">
+              <input type="email" id="form-email" name="email" class="form-input" placeholder=" " required autocomplete="email" />
+              <label for="form-email" class="form-label">Email Address *</label>
+            </div>
+
+            <div class="form-group">
+              <input type="tel" id="form-phone" name="phone" class="form-input" placeholder=" " autocomplete="tel" />
+              <label for="form-phone" class="form-label">Phone Number</label>
+            </div>
+
+            <div class="form-group">
+              <select id="form-budget" name="budget" class="form-select form-input">
+                <option value="" disabled selected>Project Budget</option>
+                <option value="500k">£500K – £1M</option>
+                <option value="1m">£1M – £5M</option>
+                <option value="5m">£5M – £20M</option>
+                <option value="20m+">£20M+</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <div style="margin-bottom: 0.5rem; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color: var(--gold);">I'm interested in</div>
+              <div class="interest-grid">
+                <label class="interest-opt">
+                  <input type="checkbox" name="interest[]" value="residential" />
+                  <div class="interest-box">🏠 Residential</div>
+                </label>
+                <label class="interest-opt">
+                  <input type="checkbox" name="interest[]" value="commercial" />
+                  <div class="interest-box">🏢 Commercial</div>
+                </label>
+                <label class="interest-opt">
+                  <input type="checkbox" name="interest[]" value="interior" />
+                  <div class="interest-box">🛋 Interior Design</div>
+                </label>
+                <label class="interest-opt">
+                  <input type="checkbox" name="interest[]" value="renovation" />
+                  <div class="interest-box">🔨 Renovation</div>
+                </label>
+                <label class="interest-opt">
+                  <input type="checkbox" name="interest[]" value="consultation" />
+                  <div class="interest-box">💬 Consultation</div>
+                </label>
+                <label class="interest-opt">
+                  <input type="checkbox" name="interest[]" value="other" />
+                  <div class="interest-box">✨ Other</div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <textarea id="form-message" name="message" class="form-textarea" placeholder=" "></textarea>
+              <label for="form-message" class="form-label">Tell Us About Your Project</label>
+            </div>
+          </div>
+
+          <div class="form-submit-row" style="margin-top: 1.25rem;">
+            <p class="form-privacy">
+              By submitting, you agree to our <a href="#">Privacy Policy</a>.
+              We never share your data.
+            </p>
+            <button type="submit" class="form-btn" id="form-submit-btn">
+              Send Enquiry
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="form-success" id="form-success">
+          <div class="success-icon">✅</div>
+          <h3 class="success-title">Thank You!</h3>
+          <p class="success-msg">We've received your enquiry and will be in touch within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Placeholder -->
+<div class="map-section" role="region" aria-label="Office location">
+  <div class="map-placeholder">
+    <div class="map-placeholder-icon">📍</div>
+    <div class="map-placeholder-text">Head Office</div>
+    <div class="map-placeholder-addr">1 Lumière House, Mayfair, London W1J 6PL</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- FOOTER                                                          -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="navbar-logo" style="margin-bottom: 1rem;">
+          <div class="logo-mark">L</div>
+          <div class="logo-text">Lumière<span>.</span></div>
+        </div>
+        <p>Crafting extraordinary living spaces since 1998. Award-winning luxury builders trusted by discerning clients worldwide.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Luxury Residential</a></li>
+          <li><a href="#services">Commercial Buildings</a></li>
+          <li><a href="#services">Interior Design</a></li>
+          <li><a href="#services">Renovation</a></li>
+          <li><a href="#services">Sustainability</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#about">Our Team</a></li>
+          <li><a href="#portfolio">Projects</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#contact">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="tel:+442071234567">+44 207 123 4567</a></li>
+          <li><a href="mailto:hello@lumiere-builders.com">hello@lumiere-builders.com</a></li>
+          <li><a href="#">Press Enquiries</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Lumière Builders Ltd. All rights reserved. Registered in England & Wales No. 12345678.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" id="footer-instagram" aria-label="Instagram">📸</a>
+        <a href="#" class="social-link" id="footer-linkedin" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-link" id="footer-twitter" aria-label="Twitter">𝕏</a>
+        <a href="#" class="social-link" id="footer-youtube" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Scripts ──────────────────────────────────────────────────── -->
+<script src="js/particles.js"></script>
+<script src="js/walkthrough.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
