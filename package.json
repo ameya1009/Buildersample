@@ -1,0 +1,12 @@
+{
+  "name": "buildersample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lumiere Builders — Static luxury real estate & virtual walkthrough portfolio",
+  "scripts": {
+    "test": "node --test tests/site.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
