@@ -313,3 +313,44 @@ test("RoomWalkthrough, Testimonials carousel, and Contact form runtime behaviors
   assert.equal(form.style.display, "none");
   assert.equal(formSuccess.classList.contains("show"), true);
 });
+
+test("accessibility landmarks, skip-link, labeled form controls, focus-visible, and reduced-motion rules exist", () => {
+  const mainCss = fs.readFileSync(path.join(rootDir, "css", "main.css"), "utf8");
+
+  assert.match(html, /<main\b[^>]*id="main-content"/, "index.html must include <main id=\"main-content\">");
+  assert.match(html, /<\/main>/, "index.html must close </main>");
+  assert.match(
+    html,
+    /<a\b[^>]*class="skip-link"[^>]*href="#main-content"/,
+    "index.html must include .skip-link pointing to #main-content",
+  );
+
+  const labelFors = new Set([...html.matchAll(/<label\b[^>]*\bfor="([^"]+)"/gi)].map((m) => m[1]));
+  const controls = [...html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
+  assert.ok(controls.length >= 11, `Expected at least 11 form controls, found ${controls.length}`);
+
+  const unlabeled = [];
+  for (const [, tag, attrs] of controls) {
+    const idMatch = attrs.match(/\bid="([^"]+)"/i);
+    const ariaMatch = attrs.match(/\baria-label="([^"]+)"/i);
+    const hasForLabel = Boolean(idMatch && labelFors.has(idMatch[1]));
+    const hasAriaLabel = Boolean(ariaMatch && ariaMatch[1].trim().length > 0);
+    if (!hasForLabel && !hasAriaLabel) {
+      unlabeled.push(`<${tag}${attrs}>`);
+    }
+  }
+  assert.equal(
+    unlabeled.length,
+    0,
+    `Found ${unlabeled.length} unlabeled form control(s): ${unlabeled.join(", ")}`,
+  );
+
+  assert.match(mainCss, /\.skip-link\s*\{/, "css/main.css must define .skip-link styles");
+  assert.match(mainCss, /\.skip-link:focus\s*\{/, "css/main.css must define .skip-link:focus styles");
+  assert.match(mainCss, /:focus-visible\b/, "css/main.css must define :focus-visible focus ring styles");
+  assert.match(
+    mainCss,
+    /@media\s*\(prefers-reduced-motion:\s*reduce\)/,
+    "css/main.css must include @media (prefers-reduced-motion: reduce)",
+  );
+});
