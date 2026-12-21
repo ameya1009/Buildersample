@@ -316,6 +316,7 @@ test("RoomWalkthrough, Testimonials carousel, and Contact form runtime behaviors
 
 test("accessibility landmarks, skip-link, labeled form controls, focus-visible, and reduced-motion rules exist", () => {
   const mainCss = fs.readFileSync(path.join(rootDir, "css", "main.css"), "utf8");
+  const contactCss = fs.readFileSync(path.join(rootDir, "css", "contact.css"), "utf8");
 
   assert.match(html, /<main\b[^>]*id="main-content"/, "index.html must include <main id=\"main-content\">");
   assert.match(html, /<\/main>/, "index.html must close </main>");
@@ -347,10 +348,20 @@ test("accessibility landmarks, skip-link, labeled form controls, focus-visible, 
 
   assert.match(mainCss, /\.skip-link\s*\{/, "css/main.css must define .skip-link styles");
   assert.match(mainCss, /\.skip-link:focus\s*\{/, "css/main.css must define .skip-link:focus styles");
-  assert.match(mainCss, /:focus-visible\b/, "css/main.css must define :focus-visible focus ring styles");
+  assert.match(mainCss, /:focus-visible\b[\s\S]*?outline:\s*2px\s+solid\s+var\(--gold\)/, "css/main.css must define :focus-visible focus ring styles");
+  assert.doesNotMatch(
+    contactCss,
+    /\.interest-opt\s+input\s*\{\s*display:\s*none\s*;?\s*\}/,
+    "css/contact.css must not hide .interest-opt input with display: none (breaks keyboard focus and accessibility tree)",
+  );
+  assert.match(
+    contactCss,
+    /\.interest-opt\s+input:focus-visible\s*\+\s*\.interest-box\s*\{[\s\S]*?outline:/,
+    "css/contact.css must style :focus-visible ring on .interest-opt input + .interest-box",
+  );
   assert.match(
     mainCss,
-    /@media\s*\(prefers-reduced-motion:\s*reduce\)/,
-    "css/main.css must include @media (prefers-reduced-motion: reduce)",
+    /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*animation-duration:\s*0\.01ms\s*!important;[\s\S]*animation-delay:\s*0s\s*!important;[\s\S]*transition-duration:\s*0\.01ms\s*!important;[\s\S]*transition-delay:\s*0s\s*!important;/,
+    "css/main.css @media (prefers-reduced-motion: reduce) must suppress animation/transition durations and delays",
   );
 });
