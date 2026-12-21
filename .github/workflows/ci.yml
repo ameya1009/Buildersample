@@ -1,0 +1,23 @@
+name: Site Verification CI
+
+on:
+  push:
+    branches: [main, "chore/*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Site Contract & Logic Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run site verification suite
+        run: npm test

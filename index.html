@@ -288,6 +288,7 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- ── Loading Screen ───────────────────────────────────────────── -->
 <div class="loader" id="loader">
@@ -345,6 +346,7 @@
 <!-- ══════════════════════════════════════════════════════════════ -->
 <!-- HERO SECTION                                                    -->
 <!-- ══════════════════════════════════════════════════════════════ -->
+<main id="main-content">
 <section class="hero" id="hero" aria-labelledby="hero-title">
   <!-- Particle canvas -->
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
@@ -1563,7 +1565,8 @@
             </div>
 
             <div class="form-group">
-              <select id="form-budget" name="budget" class="form-select form-input">
+              <label for="form-budget" class="sr-only">Project Budget</label>
+              <select id="form-budget" name="budget" class="form-select form-input" aria-label="Project Budget">
                 <option value="" disabled selected>Project Budget</option>
                 <option value="500k">£500K – £1M</option>
                 <option value="1m">£1M – £5M</option>
@@ -1575,28 +1578,28 @@
             <div class="form-group full">
               <div style="margin-bottom: 0.5rem; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color: var(--gold);">I'm interested in</div>
               <div class="interest-grid">
-                <label class="interest-opt">
-                  <input type="checkbox" name="interest[]" value="residential" />
+                <label class="interest-opt" for="interest-residential">
+                  <input type="checkbox" id="interest-residential" name="interest[]" value="residential" aria-label="Residential" />
                   <div class="interest-box">🏠 Residential</div>
                 </label>
-                <label class="interest-opt">
-                  <input type="checkbox" name="interest[]" value="commercial" />
+                <label class="interest-opt" for="interest-commercial">
+                  <input type="checkbox" id="interest-commercial" name="interest[]" value="commercial" aria-label="Commercial" />
                   <div class="interest-box">🏢 Commercial</div>
                 </label>
-                <label class="interest-opt">
-                  <input type="checkbox" name="interest[]" value="interior" />
+                <label class="interest-opt" for="interest-interior">
+                  <input type="checkbox" id="interest-interior" name="interest[]" value="interior" aria-label="Interior Design" />
                   <div class="interest-box">🛋 Interior Design</div>
                 </label>
-                <label class="interest-opt">
-                  <input type="checkbox" name="interest[]" value="renovation" />
+                <label class="interest-opt" for="interest-renovation">
+                  <input type="checkbox" id="interest-renovation" name="interest[]" value="renovation" aria-label="Renovation" />
                   <div class="interest-box">🔨 Renovation</div>
                 </label>
-                <label class="interest-opt">
-                  <input type="checkbox" name="interest[]" value="consultation" />
+                <label class="interest-opt" for="interest-consultation">
+                  <input type="checkbox" id="interest-consultation" name="interest[]" value="consultation" aria-label="Consultation" />
                   <div class="interest-box">💬 Consultation</div>
                 </label>
-                <label class="interest-opt">
-                  <input type="checkbox" name="interest[]" value="other" />
+                <label class="interest-opt" for="interest-other">
+                  <input type="checkbox" id="interest-other" name="interest[]" value="other" aria-label="Other" />
                   <div class="interest-box">✨ Other</div>
                 </label>
               </div>
@@ -1638,6 +1641,7 @@
     <div class="map-placeholder-addr">1 Lumière House, Mayfair, London W1J 6PL</div>
   </div>
 </div>
+</main>
 
 <!-- ══════════════════════════════════════════════════════════════ -->
 <!-- FOOTER                                                          -->
